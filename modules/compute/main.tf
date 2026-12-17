@@ -1,8 +1,3 @@
-variable "environment" { type = string }
-variable "size" { type = string }
-variable "ami" { type = string }
-variable "subnet" { type = string }
-variable "cidr" { type = string }
 data "aws_subnet" "selected" { id = var.subnet }
 resource "aws_security_group" "service" {
   name_prefix = "app-${var.environment}-"
@@ -24,4 +19,3 @@ resource "aws_instance" "service" {
   root_block_device { encrypted = true }
   tags = { Environment = var.environment }
 }
-output "private_ip" { value = aws_instance.service.private_ip }
