@@ -15,3 +15,11 @@ The root module separates provider versions, validated inputs, resources and out
 ## Verification
 
 Run `terraform fmt -check -recursive`, `terraform init -backend=false` and `terraform validate` without deploying resources.
+
+<!-- fluxo -->
+## Exemplo de execução
+
+Os mapas de sub-redes e faixas de acesso separam desenvolvimento, homologação e produção. As instâncias são configuradas sem endereço público. A validação local confere a configuração sem aplicar mudanças na AWS.
+
+![Verificação local dos módulos Terraform](docs/fluxo/1.png)
+<!-- /fluxo -->
